@@ -146,12 +146,12 @@ wss.on('connection', (client, req) => {
   });
 
   client.on('close', (code, reason) => {
-    if (upstream.readyState === WebSocket.OPEN) upstream.close(code || 1000, reason);
+    if (upstream.readyState === WebSocket.OPEN) upstream.close([1000,1001,1002,1003,1007,1008,1009,1010,1011,1012,1013,1014].includes(code) || (code >= 3000 && code <= 4999) ? code : 1000, reason);
     pending = [];
     pendingBytes = 0;
   });
   upstream.on('close', (code, reason) => {
-    if (client.readyState === WebSocket.OPEN) client.close(code || 1000, reason);
+    if (client.readyState === WebSocket.OPEN) client.close([1000,1001,1002,1003,1007,1008,1009,1010,1011,1012,1013,1014].includes(code) || (code >= 3000 && code <= 4999) ? code : 1000, reason);
     pending = [];
     pendingBytes = 0;
     closed = true;
